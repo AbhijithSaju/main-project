@@ -1,0 +1,29 @@
+<div class="card-container row g-4 mt-4">
+  @for (p of products; track p.id) {
+    <div class="col-md-3 d-flex justify-content-center">
+      <div class="card p-3 shadow-sm product-card text-center h-100">
+
+        <img
+          [src]="p.thumbnail"
+          alt="Product Image"
+          class="product-img mb-3 card-img-top"
+        />
+
+        <h5 class="card-title">{{ p.title }}</h5>
+
+        <p class="card-text fw-semibold text-primary">
+          ${{ p.price }}
+        </p>
+
+        <a
+          class="btn btn-primary"
+          [routerLink]="['/product', p.id]"
+          [state]="{ product: p }"
+        >
+          Go to Product
+        </a>
+
+      </div>
+    </div>
+  }
+</div>
